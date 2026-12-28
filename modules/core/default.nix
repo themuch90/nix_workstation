@@ -26,6 +26,15 @@ in
         WireGuard is built in and needs no plugin.
       '';
     };
+    zram = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = ''
+        Compressed swap in RAM (zram, up to half of the memory), used only
+        when the RAM runs out. Without swap the kernel kills the biggest
+        process instead, e.g. the compiler during a long build (SolidCraft).
+      '';
+    };
   };
 
   config = {
@@ -38,6 +47,7 @@ in
       networkmanager-openvpn networkmanager-openconnect networkmanager-l2tp
     ]);
     networking.firewall.enable = true;
+    zramSwap.enable = cfg.zram;
 
     time.timeZone = cfg.timeZone;
     i18n.defaultLocale = cfg.locale;

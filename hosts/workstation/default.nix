@@ -25,6 +25,7 @@
     locale = "it_IT.UTF-8";
     keyboardLayout = "it";
     vpnPlugins = true;   # OpenVPN, OpenConnect, L2TP, vpnc... VPNs (WireGuard is always available)
+    zram = true;         # compressed swap in RAM: long builds are not killed when memory runs out
   };
 
   # ---------------------------------------------------------------
