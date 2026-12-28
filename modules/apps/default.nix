@@ -11,6 +11,7 @@
     ./naps2.nix
     ./haruna.nix
     ./obsstudio.nix
+    ./kicad.nix
     ./solidcraft.nix
     ./prusaslicer.nix
     ./bambustudio.nix
